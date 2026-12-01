@@ -1,0 +1,104 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263238;
+  background: #f6f8fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --green: #2da44e;
+  --border: #d0d7de;
+  --muted: #656d76;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; min-height: 100vh; margin: 0; }
+button { font: inherit; }
+
+button:focus-visible {
+  outline: 3px solid #80cc8d;
+  outline-offset: 3px;
+}
+
+.page-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 28px 18px;
+}
+
+.quote-app { width: min(100%, 620px); }
+h1 {
+  margin: 0 0 22px;
+  color: #1f2328;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 5vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.quote-card {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(31 35 40 / 5%);
+}
+
+.quote-content {
+  display: flex;
+  width: 100%;
+  min-height: 190px;
+  flex-direction: column;
+  justify-content: center;
+}
+blockquote {
+  margin: 0;
+  color: #293b32;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 4vw, 1.8rem);
+  line-height: 1.5;
+  text-align: center;
+}
+.quote-author { margin: 18px 0 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+.loading-message, .error-message { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; text-align: center; }
+.error-message, .inline-error { color: #cf222e; }
+.inline-error { margin: 15px 0 0; font-size: 0.8rem; text-align: center; }
+
+.new-quote-button {
+  display: inline-flex;
+  min-width: 132px;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+  padding: 0 16px;
+  border: 1px solid rgb(31 136 61 / 35%);
+  border-radius: 6px;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.new-quote-button:hover:not(:disabled) { background: #2c974b; }
+.new-quote-button:disabled { cursor: wait; opacity: 0.78; }
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgb(255 255 255 / 45%);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 480px) { .quote-card { min-height: 280px; padding: 22px; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.5s; } }
